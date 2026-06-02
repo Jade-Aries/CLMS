@@ -62,7 +62,7 @@ class ProfileController extends Controller
             'password' => ['required', 'current_password'],
         ]);
 
-        $user = $request->user();
+        $user = $request->user()->refresh();
 
         // Archive the user instead of deleting
         \App\Models\UserArchive::create([

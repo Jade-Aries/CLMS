@@ -19,8 +19,8 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
-    // Non-admin users are redirected to home
-    $response->assertRedirect(route('home', absolute: false));
+    // Non-admin users are redirected to the student dashboard
+    $response->assertRedirect(route('student.dashboard', absolute: false));
 });
 
 test('admin users are redirected to dashboard after login', function () {
