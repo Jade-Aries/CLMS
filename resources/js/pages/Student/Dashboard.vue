@@ -8,18 +8,11 @@ import {
     TrendingUp,
     Play,
     Calendar,
-    CheckSquare,
-    HelpCircle,
-    List,
-    Plus,
     Globe,
     Zap,
     Leaf,
-    CheckCircle2,
     Bell,
     ChevronDown,
-    X,
-    ClipboardList,
 } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -98,31 +91,13 @@ const userName = computed(() => user.value?.name || 'Student');
 const { getInitials: getInitialsFn } = useInitials();
 const userInitials = computed(() => user.value ? getInitialsFn(user.value.name) : 'S');
 
-// Helper function to get initials for teacher names
-function getInitials(name: string | undefined | null): string {
-    return name ? getInitialsFn(name) : '';
-}
-
 const showNotifications = ref(false);
-const enrollmentForm = useForm({
-    course_id: null as number | null,
-});
 
 const totalPendingEnrollments = computed(() => props.pendingEnrollments.length);
 
 function goToPendingCourses(): void {
     showNotifications.value = false;
     router.visit('/student/pending-courses');
-}
-
-function enrollInCourse(courseId: number): void {
-    enrollmentForm.course_id = courseId;
-    enrollmentForm.post('/student/enrollments', {
-        onSuccess: () => {
-            enrollmentForm.reset();
-            router.reload();
-        },
-    });
 }
 
 const dropCourseForm = useForm({});

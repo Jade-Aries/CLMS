@@ -2,7 +2,7 @@
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { BookCheck, BookOpen, CheckCircle2, Calendar, Award, User, Globe, Zap, Leaf, Search, ArrowUpDown } from 'lucide-vue-next';
+import { BookOpen, CheckCircle2, Calendar, Award, Globe, Zap, Leaf, Search, ArrowUpDown } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';

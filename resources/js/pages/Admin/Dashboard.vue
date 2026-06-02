@@ -7,8 +7,6 @@ import { router } from '@inertiajs/vue3';
 import {
     DropdownMenu,
     DropdownMenuContent,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -181,14 +179,6 @@ const activities = computed(() =>
     }),
 );
 
-const hasPendingStudents = computed(
-    () => props.pendingStudentsCount > 0,
-);
-
-const hasPendingCourses = computed(
-    () => props.pendingCourses.length > 0,
-);
-
 const totalNotifications = computed(
     () => props.pendingStudentsCount + props.pendingCourses.length,
 );
@@ -217,12 +207,12 @@ const scrollToPendingCourses = (): void => {
     }
 };
 
-const goToStudent = (studentId: number): void => {
+const goToStudent = (): void => {
     showNotifications.value = false;
     scrollToPendingStudents();
 };
 
-const goToCourse = (courseId: number): void => {
+const goToCourse = (): void => {
     showNotifications.value = false;
     scrollToPendingCourses();
 };
@@ -267,9 +257,6 @@ const recentNotifications = computed(() => {
 
     return notifications;
 });
-
-const visibleNotifications = computed(() => recentNotifications.value.slice(0, 5));
-const hasMoreNotifications = computed(() => recentNotifications.value.length > 5);
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
@@ -373,7 +360,7 @@ const userInitials = computed(() => user.value ? getInitialsFn(user.value.name) 
                                     <!-- Notification Item -->
                                     <article
                                         v-if="notification.type === 'student'"
-                                        @click="goToStudent(notification.id)"
+                                        @click="goToStudent()"
                                         class="mb-2 rounded-xl border border-emerald-100 bg-emerald-50/40 px-3 py-2 text-slate-700 cursor-pointer hover:bg-emerald-100 transition"
                                     >
                                         <p class="font-semibold text-slate-900">
@@ -389,7 +376,7 @@ const userInitials = computed(() => user.value ? getInitialsFn(user.value.name) 
 
                                     <article
                                         v-if="notification.type === 'course'"
-                                        @click="goToCourse(notification.id)"
+                                        @click="goToCourse()"
                                         class="mb-2 rounded-xl border border-orange-100 bg-orange-50/40 px-3 py-2 text-slate-700 cursor-pointer hover:bg-orange-100 transition"
                                     >
                                         <p class="font-semibold text-slate-900 line-clamp-1">

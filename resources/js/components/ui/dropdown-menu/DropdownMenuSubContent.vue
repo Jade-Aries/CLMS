@@ -12,7 +12,8 @@ const props = defineProps<DropdownMenuSubContentProps & { class?: HTMLAttributes
 const emits = defineEmits<DropdownMenuSubContentEmits>()
 
 const delegatedProps = computed(() => {
-  const { class: _, ...delegated } = props
+  const { class: className, ...delegated } = props
+  void className
 
   return delegated
 })

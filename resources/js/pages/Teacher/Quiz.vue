@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, useForm, usePage } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import {
     ClipboardList,
     Plus,
     Trash2,
-    X,
     Save,
 } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';

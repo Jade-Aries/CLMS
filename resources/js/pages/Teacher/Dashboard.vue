@@ -9,8 +9,6 @@ import {
     Users,
     X,
     Bell,
-    CheckCircle2,
-    XCircle,
     ChevronDown,
 } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';
@@ -99,10 +97,6 @@ const stats = [
     },
 ];
 
-function getStatusColor(status: string): string {
-    return status === 'draft' ? 'text-orange-600' : 'text-green-600';
-}
-
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
 const userName = computed(() => user.value?.name || user.value?.first_name || 'Teacher');
@@ -114,7 +108,6 @@ const showNotifications = ref(false);
 const flash = computed(() => page.props.flash as { success?: string } | undefined);
 const showSuccessMessage = ref(false);
 
-const hasNotifications = computed(() => props.pendingEnrollments.length > 0);
 const totalNotifications = computed(() => props.pendingEnrollments.length);
 
 // Show success message when flash message appears
@@ -137,15 +130,6 @@ function goToPendingCourses() {
     router.visit('/teacher/courses/pending');
 }
 
-function goToEnrollments() {
-    showNotifications.value = false;
-    router.visit('/teacher/enrollments');
-}
-
-function goToEnrollment(enrollmentId: number) {
-    showNotifications.value = false;
-    router.visit('/teacher/enrollments');
-}
 </script>
 
 <template>

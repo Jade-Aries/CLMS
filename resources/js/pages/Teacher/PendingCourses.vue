@@ -45,14 +45,6 @@ const userName = computed(() => user.value?.name || user.value?.first_name || 'T
 const { getInitials: getInitialsFn } = useInitials();
 const userInitials = computed(() => user.value ? getInitialsFn(user.value.name) : 'T');
 
-function getStatusColor(status: string): string {
-    return status === 'pending' ? 'text-orange-600' : 'text-green-600';
-}
-
-function getStatusBg(status: string): string {
-    return status === 'pending' ? 'bg-orange-50 border-orange-200' : 'bg-green-50 border-green-200';
-}
-
 const showCreateCourse = ref(false);
 const selectedCategory = ref<string | null>(null);
 const isCreateButtonClicked = ref(false);

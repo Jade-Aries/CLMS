@@ -5,7 +5,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader } from '@/compone
 import { dashboard } from '@/routes';
 import teacherRoutes from '@/routes/teacher';
 import { type NavItem } from '@/types';
-import { BookOpen, GraduationCap, LayoutGrid, Users, Home, Clock, UserCheck, Plus, BookCheck, Star, CheckCircle2 } from 'lucide-vue-next';
+import { BookOpen, GraduationCap, LayoutGrid, Users, Clock, UserCheck, BookCheck, Star, CheckCircle2 } from 'lucide-vue-next';
 import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import AppLogo from './AppLogo.vue';

@@ -12,7 +12,8 @@ import { navigationMenuTriggerStyle } from '.'
 const props = defineProps<NavigationMenuTriggerProps & { class?: HTMLAttributes['class'] }>()
 
 const delegatedProps = computed(() => {
-  const { class: _, ...delegated } = props
+  const { class: className, ...delegated } = props
+  void className
 
   return delegated
 })

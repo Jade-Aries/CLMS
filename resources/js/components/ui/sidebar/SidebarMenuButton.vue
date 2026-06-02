@@ -20,6 +20,7 @@ const { isMobile, state } = useSidebar()
 
 const delegatedProps = computed(() => {
   const { tooltip, ...delegated } = props
+  void tooltip
   return delegated
 })
 </script>

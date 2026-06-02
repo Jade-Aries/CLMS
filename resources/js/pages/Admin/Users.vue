@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
-import { GraduationCap, Users, Mail, User as UserIcon, ShieldCheck, Trash2 } from 'lucide-vue-next';
+import { GraduationCap, Users, User as UserIcon, ShieldCheck, Trash2 } from 'lucide-vue-next';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';

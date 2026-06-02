@@ -11,7 +11,8 @@ const props = defineProps<DropdownMenuSeparatorProps & {
 }>()
 
 const delegatedProps = computed(() => {
-  const { class: _, ...delegated } = props
+  const { class: className, ...delegated } = props
+  void className
 
   return delegated
 })

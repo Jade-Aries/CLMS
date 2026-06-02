@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
-import { BookOpen, Users, Search, Sprout } from 'lucide-vue-next';
+import { BookOpen, Users, Search } from 'lucide-vue-next';
 import { login, register } from '@/routes';
 import AppLogo from '@/components/AppLogo.vue';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';

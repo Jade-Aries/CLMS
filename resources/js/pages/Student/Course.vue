@@ -10,7 +10,6 @@ import {
     ClipboardList,
     Calendar,
     Clock,
-    User,
     Mail,
     X,
     CheckCircle2,

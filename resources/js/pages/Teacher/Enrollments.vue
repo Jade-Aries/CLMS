@@ -6,7 +6,6 @@ import {
     UserCheck,
     Check,
     X as XIcon,
-    Clock,
 } from 'lucide-vue-next';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -42,7 +41,7 @@ interface Props {
     pendingEnrollments: PendingEnrollment[];
 }
 
-const props = defineProps<Props>();
+defineProps<Props>();
 
 const page = usePage();
 const user = computed(() => page.props.auth?.user);

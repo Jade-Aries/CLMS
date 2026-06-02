@@ -3,7 +3,6 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import {
-    ClipboardList,
     Clock,
     CheckCircle,
     XCircle,
@@ -70,7 +69,6 @@ const props = defineProps<Props>();
 
 // Initialize answers from submission if available, otherwise empty
 const answers = ref<Record<number, number>>(props.submission?.answers || {});
-const canRetake = ref(props.canRetake ?? true);
 const certificateDownloaded = ref(props.certificateDownloaded ?? false);
 // Show results if there's a submission or certificate is downloaded
 const showResults = ref(!!props.submission || props.certificateDownloaded);
